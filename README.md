@@ -1,6 +1,6 @@
 # go-hsperfdata
 
-[![Build Status](https://travis-ci.org/tokuhirom/go-hsperfdata.svg?branch=master)](https://travis-ci.org/tokuhirom/go-hsperfdata)
+[![ci](https://github.com/tokuhirom/go-hsperfdata/actions/workflows/ci.yml/badge.svg)](https://github.com/tokuhirom/go-hsperfdata/actions/workflows/ci.yml)
 
 HotSpot JVM's performance data analyzer written in Golang.
 
@@ -15,10 +15,10 @@ jstat/jps is slow. And these commands aren't programmable.
 
 ## INSTALL
 
-    go get github.com/tokuhirom/go-hsperfdata/hsps/
-    go get github.com/tokuhirom/go-hsperfdata/hsstat/
-    go get github.com/tokuhirom/go-hsperfdata/hssampler/
-    go get github.com/tokuhirom/go-hsperfdata/hsjcmd/
+    go install github.com/tokuhirom/go-hsperfdata/hsps@latest
+    go install github.com/tokuhirom/go-hsperfdata/hsstat@latest
+    go install github.com/tokuhirom/go-hsperfdata/hssampler@latest
+    go install github.com/tokuhirom/go-hsperfdata/hsjcmd@latest
 
 ## SYNOPSIS
 
