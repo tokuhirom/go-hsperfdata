@@ -15,6 +15,10 @@ jstat/jps is slow. And these commands aren't programmable.
 
 ## INSTALL
 
+Pre-built `hsps` / `hsstat` binaries are available on the [releases page](https://github.com/tokuhirom/go-hsperfdata/releases).
+
+Or install with Go:
+
     go install github.com/tokuhirom/go-hsperfdata/hsps@latest
     go install github.com/tokuhirom/go-hsperfdata/hsstat@latest
     go install github.com/tokuhirom/go-hsperfdata/hssampler@latest

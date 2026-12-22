@@ -1,0 +1,10 @@
+# tagpr configuration
+# https://github.com/Songmu/tagpr
+
+[tagpr]
+releaseBranch = master
+vPrefix = true
+versionFile = hsperfdata/version.go
+# Immutable Releases: release.yml creates the release as a draft, uploads
+# every asset and publishes it last, so tagpr only pushes the tag.
+release = false

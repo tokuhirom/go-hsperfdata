@@ -3,8 +3,18 @@ name: release
 # Immutable Releases: build every asset first, create the release as a draft
 # with all assets attached, then publish it.
 on:
-  push:
-    tags: ["v*"]
+  workflow_call:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.0.4)
+        required: true
+        type: string
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag (e.g. v1.0.4)
+        required: true
+        type: string
 
 permissions:
   contents: write
@@ -14,27 +24,29 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
       - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version-file: go.mod
-      - name: Build
+          # goxz itself requires a newer Go than go.mod declares.
+          go-version: stable
+      - name: Test
+        run: go test ./...
+      - name: Install goxz
+        run: go install github.com/Songmu/goxz/cmd/goxz@v0.13.0
+      - name: Build archives
+        env:
+          TAG: ${{ inputs.tag }}
         run: |
-          mkdir -p dist
-          for target in linux/amd64 linux/arm64 darwin/amd64 darwin/arm64 windows/amd64; do
-            os=${target%/*}
-            arch=${target#*/}
-            ext=""
-            if [ "$os" = windows ]; then ext=".exe"; fi
-            for cmd in hsps hsstat; do
-              CGO_ENABLED=0 GOOS=$os GOARCH=$arch go build -trimpath -ldflags "-s -w" \
-                -o "dist/${os}_${arch}_${cmd}${ext}" "./${cmd}"
-            done
-          done
+          "$(go env GOPATH)/bin/goxz" -n go-hsperfdata -pv "$TAG" \
+            -os linux,darwin,windows -arch amd64,arm64 \
+            -build-ldflags "-s -w" -trimpath -checksum -d dist \
+            ./hsps ./hsstat
           ls -l dist
       - name: Create draft release with assets, then publish
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
+          TAG: ${{ inputs.tag }}
         run: |
-          gh release create "$TAG" --draft --verify-tag --generate-notes dist/*
-          gh release edit "$TAG" --draft=false
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --draft --verify-tag --generate-notes dist/*
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
