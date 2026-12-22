@@ -15,7 +15,7 @@ type StackItem struct {
 type JavaThread struct {
 	Name  string       `json:"name"`
 	State string       `json:"state"`
-	Stack []*StackItem `json:stacks`
+	Stack []*StackItem `json:"Stack"`
 }
 
 var header_re = regexp.MustCompile(`^"([^"]+)"`)
