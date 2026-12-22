@@ -26,12 +26,12 @@ func main() {
 		return
 	}
 
-	if len(os.Args) == 1 {
-		fmt.Printf("Usage: hsstat pid\n")
-		return
+	if flag.NArg() == 0 {
+		fmt.Fprintf(os.Stderr, "Usage: hsstat [-u user] pid\n")
+		os.Exit(1)
 	}
 
-	pid := flag.Args()[0]
+	pid := flag.Arg(0)
 
 	repo, err := newRepository(*user)
 	if err != nil {
